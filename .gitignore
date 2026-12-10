@@ -1,4 +1,7 @@
-Super Mario World (USA).srm
-*.state*
-*.sav
 *.srm
+*.sav
+*.state*
+__pycache__/
+_site/
+.DS_Store
+node_modules/

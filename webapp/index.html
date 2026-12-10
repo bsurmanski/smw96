@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMW96 — Super Mario World Missing Exit Finder</title>
+  <meta name="description" content="Stuck at 95/96 in Super Mario World? Drop your SNES .srm save file or emulator savestate to instantly find every missing normal and secret exit — 100% client-side." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141312'/%3E%3Cpolygon points='16,4 19.6,11.6 28,12.7 21.8,18.5 23.4,26.8 16,22.8 8.6,26.8 10.2,18.5 4,12.7 12.4,11.6' fill='%23eab338'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="site-header">
+      <div class="site-brand">
+        <h1><span class="brand-star">★</span>SMW96</h1>
+        <span class="brand-tag">Super Mario World Missing Exit Finder · 100% client-side</span>
+      </div>
+      <nav class="site-header-actions" aria-label="Site actions">
+        <a class="site-link" href="https://bsurmanski.ca" target="_blank" rel="noopener">bsurmanski.ca</a>
+        <a class="site-link" href="https://github.com/bsurmanski/smw96" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" type="button" class="smw-btn">Light</button>
+      </nav>
+    </header>
+
+    <main id="smw96-root"></main>
+
+    <footer class="site-footer">
+      <span>Save files are inspected locally in your browser — read-only, nothing is uploaded.</span>
+      <span>Built by <a href="https://bsurmanski.ca" target="_blank" rel="noopener">Brandon Surmanski</a> · <a href="https://github.com/bsurmanski/smw96" target="_blank" rel="noopener">smw96</a></span>
+    </footer>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

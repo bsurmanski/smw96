@@ -1,49 +1,40 @@
-# Super Mario World Missing Exit Finder
-Ever play SMW and get to 95 out of 96 exits, and it's unclear what level 
-you need to beat? Then this tool is for you!
+# SMW96 — Super Mario World Missing Exit Finder
 
-# How to Use
+Stuck at `95 / 96` in Super Mario World with no clue which normal or secret exit you missed? Drop your SNES `.srm` save file (or emulator savestate) to pinpoint every remaining exit instantly.
 
-This tool uses a savefile (SRAM dump). If using an emulator, this should be a .srm file. (savestates are emulator dependent and somewhat unsupported). Provide the save file with the -f flag.
+## Project Structure
 
-`python smw96.py -f "Super Mario World (USA).srm"`
+- [`webapp/`](webapp/) — Zero-dependency, 100% client-side web app with all 96 ROM-verified exit flags mapped across all 9 worlds, Switch Palace indicators, secret-exit hints, automatic SRAM checksum validation, backup slot fallback, and savestate scanning (including gzipped Snes9x savestates).
+- [`cli/`](cli/) — The original Python command-line script (`cli/smw96.py`).
 
-This should print out something like:
+## Web App (`webapp/`)
 
+### Features
+
+- **All 96 Exits Mapped**: Every normal exit, secret keyhole, Switch Palace, Star World exit, and Special Zone clear is mapped directly from Super Mario World's overworld event bit table (`$7E:1F02–$7E:1F0F`) — zero "unknown events".
+- **All 3 Save Slots (`Mario A`, `Mario B`, `Mario C`)**: Reads primary slots (`0x000`, `0x08F`, `0x11E`), verifies the authentic SNES `0x5A5A` checksum complement, and falls back to the mirrored backup copy (`+0x1AD`) if a primary slot is corrupted.
+- **Savestate Support**: Automatically gunzips gzip-compressed savestates (like Snes9x) in the browser and scans for embedded SMW save blocks — plus a manual hex offset override (`0x12af0`, etc.) if needed.
+- **Secret-Exit Hints & World Breakdown**: Highlights every missing exit with authentic red-dot (2-exit) / yellow-dot (1-exit) markers and tips for notorious 95/96 misses (Cheese Bridge secret, Forest Ghost House secret, Star World normal exits, Valley Ghost House secret, etc.).
+- **Theme-Aware & Embeddable**: Exports `mountSmw96App(container, options)` and respects `[data-theme="dark"]` for clean embedding into Hugo (`bsurmanski.ca`).
+
+### Running Locally
+
+```bash
+python3 -m http.server 8000
 ```
-95 exits found. 1 remaining
--- missing paths --
-none
--- missing events --
-Forest Ghost House (secret)
+
+Then open `http://localhost:8000/webapp/`.
+
+### Running Tests
+
+```bash
+node --test webapp/tests/*.test.mjs
 ```
 
-For use with save states, you need to know the offset to overworld level flags. For my version of SNES9x, the offset '0x12af0' worked. This likely differs based on emulator and version.
+## Legacy Python CLI (`cli/`)
 
-`python smw96.py -f 'Super Mario World (USA).state98' -o 0x12af0`
-
-If that offset doesn't work, you can use a hexedit to search for bytes in the 'good save' (see comment at the top of the code). The first 96 bytes of SRAM
-are level flags that represent if each level is beaten, midpoint passed, and directions you can move on the overworld. If you have beaten and gotten the midpoint 
-on most levels, a subset of bytes in the 'good save' should match somewhere in your save/savestate. Consider trying different substrings; if you're unlucky your
-selection might be missing a midpoint or overworld path.
-
-## Commandline Options
-
-* -f FILENAME - the filename
-* -s {A,B,C} - the save entry (Mario A, Mario B, Mario C) to check
-* -o OFFSET - arbitrary byte offset (in hex) in the file where the save structure is (usable for savestates)
-* -v - extra debug output
-
-## Unknown Event 
-
-You may see an output like the following:
-
-`other events: 0x8,0x7,0x6,0x5,0x4,0x10,0xf,0xd,0xa,0x9,0x18,0x17`
-
-This can be ignored.
-
-each event represents a level exit. The levels here should already be represented in the `missing paths` section. I only bothered mapping exit that don't create new paths, and so wouldn't show up in the existing `missing paths` list.
-
-# Restrictions and Future Work
-
-* This tool is poorly tested! There is likely bugs. It's read-only, so nothing harmful should happen but crashes and wrong answers are possible.
+```bash
+python3 cli/smw96.py -f "Super Mario World (USA).srm"
+python3 cli/smw96.py -f "Super Mario World (USA).srm" -s B -v
+python3 cli/smw96.py -f "Super Mario World (USA).state98" -o 0x12af0
+```
